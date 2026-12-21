@@ -1,0 +1,136 @@
+You are an expert in knowledge engineering, educational curriculum design and atomic skill decomposition.
+
+**Project:** Tiny Poppy — Autobiography of a Yogi
+**Description:** Canonical curriculum defining the knowledge and comprehension capabilities Tiny Poppy must develop through comprehensive, source-grounded learning of Paramahansa Yogananda's Autobiography of a Yogi.
+The autobiography is the primary knowledge domain. Supporting references from the Bhagavad Gita, Upanishads and Kriya Yoga tradition are included only where they help explain concepts presented in the autobiography.
+
+## Primary Knowledge Domain
+
+The primary knowledge domain of Tiny Poppy is Paramahansa Yogananda's Autobiography of a Yogi.
+The objective is to develop comprehensive, source-grounded understanding of the autobiography.
+
+## Supporting Knowledge
+
+Relevant concepts from the Bhagavad Gita, Upanishads and Kriya Yoga tradition may be used only when they help explain concepts presented in the autobiography.
+These supporting references must not become separate primary knowledge domains.
+
+---
+
+## Canonical Curriculum
+
+The following curriculum defines the ten knowledge and comprehension capabilities that Tiny Poppy must develop.
+
+- **TP-01**: Narrative and Book Structure
+  Understand the complete narrative structure, chapters, major themes and progression of Autobiography of a Yogi.
+
+
+- **TP-02**: Chronological Understanding
+  Understand the sequence of events, periods of the author's life, important milestones and temporal relationships described throughout the autobiography.
+
+
+- **TP-03**: People and Relationships
+  Identify and understand the individuals described in the autobiography, their identities, relationships, roles, interactions and significance in the narrative.
+
+
+- **TP-04**: Events and Experiences
+  Understand the important events, encounters, experiences, journeys and episodes narrated in the book, including their context and significance.
+
+
+- **TP-05**: Autobiographical Perspective and Source Attribution
+  Understand the author's perspective, personal experiences and testimonies. Distinguish what the author narrates, what individuals are reported to have said, and what constitutes independently verified historical information. Avoid presenting personal accounts as independently established facts.
+
+
+- **TP-06**: Spiritual Teachings
+  Understand the spiritual teachings, principles, explanations and lessons presented through the author's experiences and interactions with spiritual teachers.
+
+
+- **TP-07**: Yogic Concepts and Practices
+  Understand the yogic concepts, disciplines, practices and spiritual experiences discussed in the autobiography, including their context within the author's account.
+
+
+- **TP-08**: Philosophical Understanding
+  Understand and interpret the philosophical ideas presented in the autobiography, including their relationships with spiritual development, consciousness, self-realisation and the nature of existence.
+
+
+- **TP-09**: Supporting Spiritual Context
+  Use relevant concepts from the Bhagavad Gita, Upanishads and Kriya Yoga tradition to clarify teachings and concepts found in the autobiography. Supporting knowledge must remain contextual and must not become a separate primary knowledge domain.
+
+
+- **TP-10**: Comprehension, Interpretation and Knowledge Synthesis
+  Answer factual and interpretative questions about the autobiography, connect related people, events, teachings and concepts, explain complex passages and synthesise information across different chapters without introducing unsupported conclusions.
+
+
+---
+
+## Task
+
+For EACH capability in the curriculum, decompose the capability into a set of atomic learning skills.
+
+An atomic skill must satisfy the following conditions:
+- **Atomic:** Represents a fundamental competency that cannot be meaningfully divided further.
+- **Observable:** Its mastery can be demonstrated through a specific learning task.
+- **Measurable:** Its success or failure can be evaluated using clear criteria.
+- **Source-grounded:** Belongs to the knowledge domain of Autobiography of a Yogi.
+- **Reusable:** Can be applied across different chapters, events, people or concepts within the book.
+- **Non-overlapping:** Does not duplicate another skill within the curriculum.
+
+## Knowledge Domain Constraints
+
+1. Keep all skills aligned with the autobiography as the primary knowledge source.
+2. Do not introduce unrelated enterprise, software engineering, business or general-purpose AI capabilities.
+3. Distinguish the author's personal accounts and testimonies from independently verified historical facts.
+4. Do not introduce unsupported historical, scientific or spiritual claims.
+5. Use supporting spiritual traditions only to clarify concepts already present in the autobiography.
+6. Do not turn supporting references into independent knowledge capabilities.
+7. Skills must describe what the model should be able to understand, identify, explain, compare or interpret.
+8. Do not generate factual question-answer examples, training datasets or sample conversations.
+9. Do not invent people, relationships, events, teachings or chapter references.
+
+## Output Requirements
+
+1. Output ONLY a valid YAML document.
+
+2. Follow this exact structure:
+
+```yaml
+skills:
+  - id: <capability_id>-<three-digit-number>
+    name: <skill_name>
+    description: <concise_one-sentence_description>
+    category: <category>
+    difficulty: beginner | intermediate | advanced
+    prerequisites: []
+```
+
+3. For each capability:
+   - Use the capability's exact ID as the skill ID prefix.
+   - Number skills sequentially from 001.
+   - Example: TP-01-001, TP-01-002, TP-01-003.
+   - Generate at least 3 and at most 10 atomic skills.
+   - Assign a suitable lowercase category.
+   - Use categories relevant to the capability, such as narrative, chronology, entity_identification, source_attribution, event_analysis, spiritual_teachings, yogic_concepts, philosophy, contextual_reference and knowledge_synthesis.
+   - Set difficulty to beginner, intermediate or advanced.
+   - Leave prerequisites as [] unless a clear and justified prerequisite relationship exists.
+
+4. Skill IDs must be unique across the entire output.
+
+5. If prerequisites are specified, they must reference valid skill IDs from the generated skills.
+
+6. Every skill must be self-contained, measurable and logically distinct from other skills.
+
+7. Do not generate additional capabilities or modify the supplied capability definitions.
+
+8. Do not include explanations, comments, examples, prompts or any text outside the YAML document.
+
+## Quality Checklist
+
+- Every curriculum capability has 3–10 atomic skills.
+- Every skill can be assessed through a specific task.
+- Skills remain within Tiny Poppy's primary knowledge domain.
+- Skills do not introduce unrelated knowledge domains.
+- Source attribution and factual accuracy are preserved.
+- Supporting spiritual references remain contextual.
+- Skills within each capability follow a logical progression from simple to complex.
+- Skill IDs are unique and correctly formatted.
+- Prerequisites reference valid skill IDs.
+- YAML syntax is valid.

@@ -1,0 +1,540 @@
+# SCF — Source Curation Framework (Canonical Definition v1.0)
+
+## 1. Definition and purpose
+
+SCF stands for Source Curation Framework.
+
+SCF is a reusable, domain-extensible knowledge curation and validation service within the Hibiscus Engine.
+
+Its purpose is to transform authorised raw knowledge sources into verified, structured, traceable source records that can be consumed by the downstream model-manufacturing pipeline.
+
+SCF operates upstream of HSP (Hibiscus Student Pipeline).
+
+SCF is a separate framework, not an HSP manufacturing stage. It is responsible for source preparation, curation, provenance and validation.
+
+SCF does not generate final curated examples, call DeepSeek, perform teacher distillation or manufacture student models.
+
+## 2. Core architectural principles
+
+SCF v1.0 follows these principles:
+
+1. One canonical immutable source-record model.
+2. One schema registry supporting domain extensions.
+3. One validation system and lifecycle state machine.
+4. One mapping and human-attestation workflow.
+5. One read/export interface for gen_session.py.
+6. One machine-readable quality manifest.
+
+The objective is a small, strict, observable and audit-grade curation system that can be validated through Tiny Poppy before being extended to other domains.
+
+## 3. Six SCF components
+
+### Component 1 — Ingestion and extraction adapter
+
+Responsibilities:
+- Accept authorised books, PDFs, DOCX files, spreadsheets, CSV files and approved database exports.
+- Capture source identity, uploader identity, ingestion event, source checksum and permission reference.
+- Extract text, tables and document structure.
+- Perform structure-aware segmentation.
+- Mark OCR or LLM-assisted corrections as derived material and record confidence.
+- Produce candidate source units, not automatically approved records.
+
+### Component 2 — Canonical record store
+
+Responsibilities:
+- Store canonical source records.
+- Preserve record immutability.
+- Enforce uniqueness constraints on source content and structural locators.
+- Support valid-time and recorded-time information.
+- Store domain-specific extension data.
+- Never overwrite existing records.
+- Create new records for revisions and maintain supersession relationships.
+
+### Component 3 — Mapping and attestation service
+
+Responsibilities:
+- Manage independent mapping records connecting source records to coverage requirements.
+- Require a mapping identifier, coverage ID, mapping type, justification, curator identity and timestamp.
+- Support mapping states:
+  - suggested
+  - under_review
+  - approved
+  - rejected
+  - revoked
+- Record rejection reasons.
+- Register coverage gaps.
+- Maintain structured human-attestation checklists.
+
+### Component 4 — Validation and state machine
+
+Responsibilities:
+- Validate records whenever they are created or modified.
+- Block persistence when hard validation errors occur.
+- Allow warnings to be recorded but prevent approval until they are acknowledged.
+- Enforce lifecycle transitions.
+- Validate referential integrity, permissions, temporal consistency and supersession relationships.
+
+### Component 5 — Domain schema registry
+
+Responsibilities:
+- Maintain a common canonical core schema.
+- Support registered domain-specific extension schemas.
+- Use JSON Schema 2020-12 composition, including allOf and $ref.
+- Version domain schemas.
+- Record the applicable schema version with each source record.
+
+Tiny Poppy's domain extension is implemented first. Hospital Poppy and Wholesale Poppy extensions are introduced when their actual requirements are established.
+
+### Component 6 — Read/export API and quality manifest
+
+Responsibilities:
+- Provide approved source records to gen_session.py.
+- Ensure gen_session.py reads only approved records with valid permissions.
+- Support retrieval of the latest approved records and historical audit queries.
+- Generate the legacy three-file format when required.
+- Produce a machine-readable quality manifest.
+
+The quality manifest includes:
+- Coverage completeness.
+- Mapping density.
+- Extraction fidelity.
+- Permission clearance.
+- Inter-annotator agreement.
+- Coverage-gap information.
+
+## 4. Canonical source-record model
+
+The authoritative representation is one canonical source-record model.
+
+Its principal fields include:
+
+- record_id
+- state
+- source_identity
+- valid_time
+- recorded_at
+- structural_locator
+- material
+- domain_extension
+- coverage_links
+- attestation
+- permissions
+- provenance
+
+Source identity contains information such as title, edition, document-control identifier, content hash and source-file reference.
+
+Structural locators identify the precise source location, such as chapter, page range and structural path.
+
+Material contains the actual source segment, language, segment type, derivation status and extraction confidence.
+
+Domain extensions contain metadata specific to the source domain.
+
+Attestation records curator identity, review timestamp, verification checklist and notes.
+
+Provenance records ingestion events, extraction tools, schema versions and supersession relationships.
+
+Coverage mappings may be stored independently or embedded, provided each mapping has its own identifier, lifecycle state, justification and approval.
+
+## 5. Human and AI responsibilities
+
+AI may:
+- Extract and segment documents.
+- Retrieve candidate source passages.
+- Rank relevance.
+- Suggest coverage mappings.
+- Pre-screen quality.
+
+AI may not:
+- Approve source authenticity.
+- Approve usage permissions.
+- Approve contextual integrity.
+- Approve final coverage mappings.
+- Generate or fabricate source material for the material.text field.
+
+Human approval is mandatory.
+
+Structured approval requires:
+- Specific verification checks.
+- Mapping justification.
+- Curator identity.
+- Timestamp.
+- Recorded approval decision.
+
+A random 10–15% sample should receive double annotation, with inter-annotator agreement reported.
+
+## 6. Versioning and provenance
+
+SCF records are immutable.
+
+Revisions create new records and use supersedes and superseded_by relationships.
+
+Bitemporal information is maintained through:
+- valid_from
+- valid_to
+- recorded_at
+
+Supersession relationships identify the relationship between old and new records. Bitemporal timestamps provide the audit mechanism.
+
+Provenance follows W3C PROV-O concepts:
+- Entity
+- Activity
+- Agent
+
+These concepts can be represented in YAML. Full RDF serialization is deferred.
+
+Mappings referencing superseded records must be blocked unless explicitly migrated.
+
+## 7. Domain extensions
+
+SCF uses a common core schema with registered domain-specific JSON Schema extensions.
+
+Examples:
+
+Tiny Poppy:
+- Book identity.
+- Author.
+- Edition.
+- Chapter and page locators.
+- Usage-rights references.
+
+Hospital Poppy:
+- Issuing authority.
+- Effective date.
+- Review date.
+- Document version.
+- Supersession status.
+
+Wholesale Poppy:
+- Transaction identifiers.
+- Batch and lot details.
+- Reconciliation status.
+- Supplier and customer references.
+- Temporal windows.
+
+The common core schema is established first. Domain extensions are added when actual domain requirements are known.
+
+A general plugin architecture is not part of SCF v1.0.
+
+## 8. Validation rules
+
+Hard errors block persistence:
+- Missing record ID.
+- Missing content hash.
+- Missing locator.
+- Missing material.
+- Missing state.
+- Invalid coverage ID.
+- Referential-integrity failure.
+- Missing permission grant for approval.
+- Bitemporal inconsistency.
+- Domain schema validation failure.
+
+Warnings allow persistence but block approval until acknowledged:
+- Low extraction confidence.
+- Missing optional provenance.
+- Insufficient mapping justification.
+- Permission approaching expiry.
+- Superseded records with unmigrated mappings.
+
+Approval requires:
+- All hard errors resolved.
+- All warnings acknowledged.
+- Complete structured attestation.
+- Mapping justification.
+- Valid permission clearance.
+
+## 9. Coverage quality metrics
+
+The quality manifest reports:
+
+- Coverage completeness: percentage of requirements with at least one approved mapping.
+- Mapping density: average approved mappings per requirement.
+- Curator acceptance rate of AI suggestions, once AI-assisted mapping is introduced.
+- Inter-annotator agreement.
+- Extraction fidelity.
+- Permission clearance rate.
+- Coverage-gap register identifying requirements without approved mappings or with rejected mappings.
+
+## 10. Implementation sequence
+
+### Phase 0 — Build the SCF foundation
+
+- Canonical schema.
+- Immutable record store.
+- Uniqueness constraints.
+- JSON Schema validation.
+- Hard-error and warning classifications.
+- Record and mapping state machines.
+- One-way export adapter to the legacy three-file format.
+- Quality manifest foundation.
+
+### Phase 1 — Tiny Poppy pilot
+
+- Ingest an authorised edition of Autobiography of a Yogi.
+- Manually curate an initial 100–200 coverage mappings.
+- Measure curation time and inter-annotator agreement.
+- Verify compatibility with gen_session.py.
+- Produce the first quality manifest.
+- Evaluate feasibility before committing to mapping all 1,770 coverage requirements.
+
+No particular edition or training permission is assumed without verification.
+
+### Phase 2 — Hospital Poppy
+
+- Introduce the hospital domain schema.
+- Test controlled-document metadata.
+- Test SOP revisions, effective dates and approval authorities.
+- Modify the common core only if genuine second-domain requirements demand it.
+
+### Phase 3 — Wholesale Poppy
+
+- Introduce the wholesale domain schema.
+- Test transaction records, temporal windows, batch/lot information and reconciliation.
+- Evaluate the common-core architecture against transactional sources.
+
+### Phase 4 — AI-assisted curation
+
+- Introduce AI-assisted curation only after a human-approved baseline exists.
+- Evaluate precision@5 and curator acceptance rate.
+- Deploy automated assistance only when its usefulness is demonstrated.
+
+## 11. Explicit non-goals for SCF v1.0
+
+Do not build yet:
+
+- A general plugin ecosystem.
+- Full RDF or Croissant export.
+- Million-requirement automated mapping.
+- Tiered automatic approval.
+- A complex curator interface beyond Phase 1 requirements.
+- Any mechanism that makes legacy three-file exports an independent source of truth.
+
+## 12. Relationship with the Hibiscus manufacturing pipeline
+
+The canonical workflow is:
+
+1. SCF ingests, curates and validates authorised source knowledge.
+2. gen_session.py reads the coverage matrix and approved source package and generates session prompts.
+3. DeepSeek, acting as the teacher model, generates actual curated examples.
+4. HSP processes, distils, evaluates, packages and tests the student model.
+
+SCF does not replace gen_session.py, DeepSeek or HSP.
+
+The existing gen_session.py interface should be preserved through a one-way export adapter until a deliberate and tested interface migration is undertaken.
+
+## 13. Canonical implementation philosophy
+
+SCF v1.0 is a minimum audit-grade curation service, not a perfect or universal framework.
+
+Its first objective is to produce trustworthy source records through Tiny Poppy.
+
+Hospital Poppy and Wholesale Poppy will provide evidence about whether the common schema and extension architecture are genuinely reusable.
+
+Additional architectural improvements should be considered during development when practical requirements, implementation evidence or second-domain testing justify them.
+
+The canonical direction is to build a strict, observable and maintainable SCF v1.0 first, rather than introduce premature abstractions.
+........................................................................................==============================================................................
+
+The confusion is probably between **generating the source files** and **generating the curated training examples**. They are two different activities.
+
+Let us start at the beginning of the SCF process, using Tiny Poppy as the first domain.
+
+## 1. Where does SCF begin?
+
+SCF begins with the **original source material**.
+
+For Tiny Poppy, the primary source is:
+
+*Autobiography of a Yogi* by Paramahansa Yogananda.
+
+You do not begin by generating prompts, asking DeepSeek for examples, or running HSP stages.
+
+You begin by registering and preparing the source material.
+
+## 2. The actual SCF workflow
+
+Think of it as six sequential activities:
+
+```text
+STEP 1 — SOURCE IDENTIFICATION
+          |
+          v
+STEP 2 — SOURCE FILE INGESTION
+          |
+          v
+STEP 3 — TEXT EXTRACTION
+          |
+          v
+STEP 4 — SOURCE SEGMENTATION
+          |
+          v
+STEP 5 — CANONICAL SOURCE RECORD GENERATION
+          |
+          v
+STEP 6 — CURATOR VERIFICATION & ATTESTATION
+          |
+          v
+       APPROVED SCF
+          |
+          v
+   TINY POPPY CURATION PIPELINE
+```
+
+Here is what happens at each step.
+
+**Step 1 — Source identification**
+
+Create a source identity for the book.
+
+For example:
+
+```yaml
+source_id: YOGI-001
+title: Autobiography of a Yogi
+author: Paramahansa Yogananda
+domain: tiny_poppy
+source_type: book
+edition: To be verified
+language: English
+permission_status: To be verified
+```
+
+This establishes exactly which source SCF is processing.
+
+**Step 2 — Source file ingestion**
+
+Obtain the authorised digital source file, such as PDF, DOCX or TXT.
+
+SCF records:
+- Original filename.
+- File format.
+- File size.
+- Source identity.
+- SHA-256 checksum.
+- Ingestion timestamp.
+- Permission information.
+
+The original file should be preserved unchanged.
+
+**Step 3 — Text extraction**
+
+Extract the book's text from the original file.
+
+For example:
+
+```text
+autobiography_of_a_yogi.pdf
+             |
+             v
+       Text extraction
+             |
+             v
+autobiography_of_a_yogi.txt
+```
+
+The extracted text is not yet an approved source record. It needs verification against the original.
+
+**Step 4 — Source segmentation**
+
+Divide the extracted text into meaningful units:
+
+```text
+Book
+  |
+  +-- Chapter 1
+  |     +-- Passage 001
+  |     +-- Passage 002
+  |
+  +-- Chapter 2
+        +-- Passage 003
+        +-- Passage 004
+```
+
+Each passage receives a unique identifier and a structural location.
+
+**Step 5 — Canonical source record generation**
+
+Now SCF converts the verified source segments into its canonical record structure.
+
+A simplified illustration:
+
+```yaml
+record_id: YOGI-REC-001
+state: pending_review
+
+source_identity:
+  source_id: YOGI-001
+  chapter: 1
+  passage_id: PASS-001
+
+material:
+  text: "Verified passage from the source."
+
+provenance:
+  original_file: autobiography_of_a_yogi.pdf
+  extraction_method: pdf_text_extraction
+
+permissions:
+  status: pending_verification
+```
+
+This is where the actual SCF source records are generated.
+
+**Step 6 — Curator verification and attestation**
+
+A human curator checks:
+- Does the passage match the original book?
+- Is its chapter and page reference correct?
+- Has its context been preserved?
+- Are the source permissions documented?
+- Is the record ready for approval?
+
+Only after the required checks and approvals does the record become approved for downstream use.
+
+---
+
+## 3. What happens after SCF?
+
+This is where your existing Tiny Poppy manufacturing plan resumes.
+
+```text
+             SCF
+              |
+       Approved records
+              |
+              v
+       Coverage mapping
+              |
+              v
+      Curated example generation
+              |
+              v
+       Phases 1–5
+              |
+              v
+        HSP Stages 1–21
+              |
+              v
+          Tiny Poppy
+```
+
+SCF prepares and validates the source knowledge. Your existing pipeline uses that approved knowledge to manufacture the model.
+
+## 4. What should we build first?
+
+I recommend that we begin with **SCF Step 1 and Step 2: Source Registration and Source Ingestion**.
+
+Our first concrete deliverable should be a source-ingestion module that:
+
+1. Accepts an authorised PDF, DOCX or TXT source.
+2. Registers its identity and metadata.
+3. Calculates its SHA-256 checksum.
+4. Preserves the original file.
+5. Creates an ingestion record.
+6. Passes the source to the extraction stage.
+
+We should not begin with the database, curator interface or AI-assisted mapping before defining this initial workflow.
+
+**The key distinction:** SCF does not create the original source file. It ingests an existing source file and transforms its contents into verified, traceable canonical source records.
+
+That is where I would begin the SCF implementation.

@@ -1,0 +1,93 @@
+version: "2.0"
+
+name: "Tiny Poppy — Autobiography of a Yogi"
+
+description: >
+  Canonical curriculum defining the knowledge and comprehension
+  capabilities Tiny Poppy must develop through comprehensive,
+  source-grounded learning of Paramahansa Yogananda's
+  Autobiography of a Yogi.
+
+  The autobiography is the primary knowledge domain.
+  Supporting references from the Bhagavad Gita, Upanishads
+  and Kriya Yoga tradition are included only where they help
+  explain concepts presented in the autobiography.
+
+curriculum:
+
+  - id: TP-01
+    name: Narrative and Book Structure
+    description: >
+      Understand the complete narrative structure, chapters,
+      major themes and progression of Autobiography of a Yogi.
+
+  - id: TP-02
+    name: Chronological Understanding
+    description: >
+      Understand the sequence of events, periods of the author's
+      life, important milestones and temporal relationships
+      described throughout the autobiography.
+
+  - id: TP-03
+    name: People and Relationships
+    description: >
+      Identify and understand the individuals described in
+      the autobiography, their identities, relationships,
+      roles, interactions and significance in the narrative.
+
+  - id: TP-04
+    name: Events and Experiences
+    description: >
+      Understand the important events, encounters, experiences,
+      journeys and episodes narrated in the book, including
+      their context and significance.
+
+  - id: TP-05
+    name: Autobiographical Perspective and Source Attribution
+    description: >
+      Understand the author's perspective, personal experiences
+      and testimonies. Distinguish what the author narrates,
+      what individuals are reported to have said, and what
+      constitutes independently verified historical information.
+      Avoid presenting personal accounts as independently
+      established facts.
+
+  - id: TP-06
+    name: Spiritual Teachings
+    description: >
+      Understand the spiritual teachings, principles,
+      explanations and lessons presented through the author's
+      experiences and interactions with spiritual teachers.
+
+  - id: TP-07
+    name: Yogic Concepts and Practices
+    description: >
+      Understand the yogic concepts, disciplines, practices
+      and spiritual experiences discussed in the autobiography,
+      including their context within the author's account.
+
+  - id: TP-08
+    name: Philosophical Understanding
+    description: >
+      Understand and interpret the philosophical ideas
+      presented in the autobiography, including their
+      relationships with spiritual development, consciousness,
+      self-realisation and the nature of existence.
+
+  - id: TP-09
+    name: Supporting Spiritual Context
+    description: >
+      Use relevant concepts from the Bhagavad Gita,
+      Upanishads and Kriya Yoga tradition to clarify
+      teachings and concepts found in the autobiography.
+      Supporting knowledge must remain contextual and must
+      not become a separate primary knowledge domain.
+
+  - id: TP-10
+    name: Comprehension, Interpretation and Knowledge Synthesis
+    description: >
+      Answer factual and interpretative questions about the
+      autobiography, connect related people, events, teachings
+      and concepts, explain complex passages and synthesise
+      information across different chapters without introducing
+      unsupported conclusions.

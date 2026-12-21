@@ -1,0 +1,1149 @@
+=== TINY POPPY — SESSION 31 OF 59 ===
+Coverage rows: 30 (TP-CM-001160 … TP-CM-001492)
+Mode: strict
+Effective statuses: verified=0, pending_attestation=0, pending_material=0, pending_mapping=30, na=0
+Expected JSONL lines: 0 real + 30 awaiting + 0 NA = 30
+
+## 1. ROLE AND PROJECT IDENTITY
+You are generating canonical curated training examples for Tiny Poppy, a source-grounded knowledge model.
+
+## 2. PRIMARY AND SUPPORTING KNOWLEDGE DOMAINS
+Primary: Autobiography of a Yogi. Supporting: Bhagavad Gita, Upanishads, Kriya Yoga tradition (context only).
+
+## 3. GENERATION OBJECTIVE
+Generate exactly 1 example per verified row.
+Total expected JSONL lines: 30.
+
+## 4. VOCABULARY DEFINITIONS (values used this session)
+
+### source_scope
+- `book_wide` — Evidence from across the book.
+  - Evidence: Distant parts of book.
+  - Passages required: Multiple passages across book.
+  - Context permitted: Book-wide required.
+  - Inference allowed: Book-wide synthesis.
+- `chapter_context` — One chapter's content.
+  - Evidence: Passages from one chapter.
+  - Passages required: ≥1 passage from same chapter.
+  - Context permitted: Within chapter.
+  - Inference allowed: Established by the chapter.
+- `multiple_episodes` — Two or more distinct episodes.
+  - Evidence: Passages from ≥2 episodes.
+  - Passages required: ≥2 passages from ≥2 episodes.
+  - Context permitted: Within cited episodes.
+  - Inference allowed: Supported by the episodes.
+- `multiple_passages` — Two or more passages.
+  - Evidence: Cited passages.
+  - Passages required: ≥2 passages.
+  - Context permitted: Within cited passages.
+  - Inference allowed: Jointly supported.
+- `passage_with_context` — One passage plus surrounding context.
+  - Evidence: Passage and adjacent sentences.
+  - Passages required: One passage + context.
+  - Context permitted: Immediate context only.
+  - Inference allowed: Passage + context jointly.
+- `single_episode` — One coherent episode.
+  - Evidence: All passages of the episode.
+  - Passages required: All passages in episode.
+  - Context permitted: Within the episode.
+  - Inference allowed: Internal to the episode.
+- `single_passage` — One self-contained passage.
+  - Evidence: One contiguous passage.
+  - Passages required: One passage.
+  - Context permitted: Not permitted.
+  - Inference allowed: Only from the passage.
+
+### scenario
+- `ambiguous` — Multiple readings; reflect ambiguity.
+- `book_wide` — Book-wide evidence.
+- `multi_passage` — Evidence from multiple passages.
+- `normal` — Clear task answerable directly.
+- `source_boundary` — Testing narration vs. verifiable fact.
+
+### input_type
+- `claim` — An assertion to assess.
+- `comparative_passages` — Passages for comparison.
+- `conceptual_statement` — An idea.
+- `dialogue` — Speech.
+- `event_account` — An event description.
+- `excerpt` — A short extract.
+- `narrative_description` — A summary of a segment.
+- `passage` — A prose passage.
+- `teaching_statement` — A teaching.
+- `timeline` — A list of events.
+
+### output_type
+- `chronological_sequence` — Ordered list.
+- `comparison` — Comparison.
+- `conceptual_explanation` — Concept explanation.
+- `concise_source_grounded_answer` — Short, source-grounded.
+- `event_summary` — Event summary.
+- `evidence_based_interpretation` — Interpretation with evidence.
+- `source_boundary_assessment` — Boundary assessment.
+- `structured_explanation` — Multi-part answer.
+
+### evidence_focus
+- `attribution` — Who says what.
+- `conceptual` — Teachings.
+- `contextual` — Supporting references.
+- `entity` — People.
+- `event` — Events.
+- `philosophical` — Philosophy.
+- `structural` — Narrative structure.
+- `synthesis` — Integration.
+- `temporal` — Time/sequence.
+
+### evidence_granularity
+- `book` — Book-wide.
+- `chapter` — One chapter.
+- `episode` — One episode.
+- `multi_episode` — Multiple episodes.
+- `multiple_passages` — Multiple passages.
+- `passage` — Single passage.
+- `passage_with_context` — Passage + context.
+
+### question_form
+- `claim_check_question` — Claim assessment.
+- `comparative_question` — Comparison.
+- `conceptual_question` — About a concept.
+- `contextual_question` — About a passage in context.
+- `dialogue_question` — About dialogue.
+- `event_question` — About an event.
+- `narrative_question` — About the narrative.
+- `temporal_question` — About time/sequence.
+
+### answer_form
+- `boundary_assessment` — Boundary.
+- `comparison` — Comparison.
+- `conceptual_answer` — Concept.
+- `interpretive_answer` — Interpretation.
+- `ordered_list` — Ordered list.
+- `short_answer` — Short.
+- `structured_answer` — Multi-part.
+- `summary` — Summary.
+
+### cognitive_operation
+- `Compare` — Compare with criteria.
+- `Connect` — Link.
+- `Describe` — Faithful account.
+- `Distinguish` — Draw a boundary.
+- `Explain` — State meaning.
+- `Identify` — Locate and name.
+- `Interpret` — Interpret.
+- `Map` — Show relationships.
+- `Order` — Arrange in sequence.
+- `Recognize` — Identify structure.
+- `Relate` — Explain how items relate.
+- `Sequence` — Put in order.
+- `Synthesize` — Integrate.
+- `Trace` — Follow a sequence.
+
+## 5. SOURCE READINESS STATUS
+
+- Mode: **strict**
+- Variants per real example: 1
+
+| Effective status | Rows | Lines |
+|---|---|---|
+| verified_source | 0 | 0 real |
+| pending_source_attestation | 0 | 0 sentinel |
+| pending_source_material | 0 | 0 sentinel |
+| pending_source_mapping | 30 | 30 sentinel |
+| not_applicable | 0 | 0 sentinel |
+
+**Expected total lines: 30** (0 real + 30 awaiting + 0 NA)
+
+### STRICT MODE INSTRUCTIONS
+
+- **verified_source** rows → 1 real example(s). `provenance.source_status: "verified_source"`.
+- **pending_*** rows → 1 sentinel:
+
+```
+{"status": "awaiting_source_material", "coverage_id": "<id>", "reason": "<effective_status>"}
+```
+
+- **not_applicable** rows → 1 sentinel:
+
+```
+{"status": "not_applicable", "coverage_id": "<id>", "reason": "source scope marked not_applicable"}
+```
+
+- Variants apply only to verified_source rows.
+- For every verified row, the supplied passage (`_supplied_source_passage`) IS the source material. Do not invent, paraphrase or reconstruct.
+- Set `provenance.source_material_supplied` and `provenance.source_authenticity_verified` from the row's flags.
+
+## 6. COVERAGE SPECIFICATIONS
+Each `_effective_status` / `_source_*` line is guidance for you, not a metadata field. The `_supplied_source_passage` is the actual material supplied for that row. Metadata for an example must reproduce the originating row verbatim except id/skill.
+
+----------------------------------------------------
+id: TP-CM-001160
+skill: TP-07-004
+capability: TP-07
+skill_name: Relate concept to practice
+skill_category: yogic_concepts
+skill_level: intermediate
+cognitive_operation: Relate
+coverage_goal: relate_multiple_concepts_to_practice
+primary_source: Autobiography of a Yogi
+source_scope: chapter_context
+evidence_focus: conceptual
+evidence_granularity: chapter
+source_reference_required: true
+source_locator_status: pending_source_mapping
+source_reference_note: Chapter and passage locators to be assigned during source mapping using the selected edition of Autobiography of a Yogi.
+supporting_sources_allowed: []
+input_type: comparative_passages
+output_type: evidence_based_interpretation
+question_form: comparative_question
+answer_form: interpretive_answer
+scenario: multi_passage
+difficulty: 2
+priority: low
+source_policy: primary_only
+_effective_status: pending_source_mapping
+_source_locator_mapped: False
+_source_material_supplied: False
+_source_authenticity_verified: False
+----------------------------------------------------
+
+----------------------------------------------------
+id: TP-CM-000398
+skill: TP-03-003
+capability: TP-03
+skill_name: Map interpersonal relationships
+skill_category: entity_identification
+skill_level: intermediate
+cognitive_operation: Map
+coverage_goal: map_teacher_student_relation
+primary_source: Autobiography of a Yogi
+source_scope: passage_with_context
+evidence_focus: entity
+evidence_granularity: passage_with_context
+source_reference_required: true
+source_locator_status: pending_source_mapping
+source_reference_note: Chapter and passage locators to be assigned during source mapping using the selected edition of Autobiography of a Yogi.
+supporting_sources_allowed: []
+input_type: dialogue
+output_type: structured_explanation
+question_form: dialogue_question
+answer_form: structured_answer
+scenario: normal
+difficulty: 2
+priority: low
+source_policy: primary_only
+_effective_status: pending_source_mapping
+_source_locator_mapped: False
+_source_material_supplied: False
+_source_authenticity_verified: False
+----------------------------------------------------
+
+----------------------------------------------------
+id: TP-CM-001089
+skill: TP-07-002
+capability: TP-07
+skill_name: Explain yogic practices
+skill_category: yogic_concepts
+skill_level: intermediate
+cognitive_operation: Explain
+coverage_goal: explain_practice_steps
+primary_source: Autobiography of a Yogi
+source_scope: passage_with_context
+evidence_focus: conceptual
+evidence_granularity: passage_with_context
+source_reference_required: true
+source_locator_status: pending_source_mapping
+source_reference_note: Chapter and passage locators to be assigned during source mapping using the selected edition of Autobiography of a Yogi.
+supporting_sources_allowed: []
+input_type: passage
+output_type: conceptual_explanation
+question_form: contextual_question
+answer_form: conceptual_answer
+scenario: normal
+difficulty: 2
+priority: low
+source_policy: primary_only
+_effective_status: pending_source_mapping
+_source_locator_mapped: False
+_source_material_supplied: False
+_source_authenticity_verified: False
+----------------------------------------------------
+
+----------------------------------------------------
+id: TP-CM-001264
+skill: TP-08-002
+capability: TP-08
+skill_name: Explain idea in context
+skill_category: philosophy
+skill_level: intermediate
+cognitive_operation: Explain
+coverage_goal: explain_idea_in_passage
+primary_source: Autobiography of a Yogi
+source_scope: passage_with_context
+evidence_focus: philosophical
+evidence_granularity: passage_with_context
+source_reference_required: true
+source_locator_status: pending_source_mapping
+source_reference_note: Chapter and passage locators to be assigned during source mapping using the selected edition of Autobiography of a Yogi.
+supporting_sources_allowed: []
+input_type: passage
+output_type: structured_explanation
+question_form: contextual_question
+answer_form: structured_answer
+scenario: normal
+difficulty: 3
+priority: medium
+source_policy: primary_only
+_effective_status: pending_source_mapping
+_source_locator_mapped: False
+_source_material_supplied: False
+_source_authenticity_verified: False
+----------------------------------------------------
+
+----------------------------------------------------
+id: TP-CM-000143
+skill: TP-01-005
+capability: TP-01
+skill_name: Explain structure-theme relationship
+skill_category: narrative
+skill_level: advanced
+cognitive_operation: Explain
+coverage_goal: explain_structural_emphasis
+primary_source: Autobiography of a Yogi
+source_scope: chapter_context
+evidence_focus: structural
+evidence_granularity: chapter
+source_reference_required: true
+source_locator_status: pending_source_mapping
+source_reference_note: Chapter and passage locators to be assigned during source mapping using the selected edition of Autobiography of a Yogi.
+supporting_sources_allowed: []
+input_type: comparative_passages
+output_type: structured_explanation
+question_form: comparative_question
+answer_form: structured_answer
+scenario: ambiguous
+difficulty: 4
+priority: high
+source_policy: primary_only
+_effective_status: pending_source_mapping
+_source_locator_mapped: False
+_source_material_supplied: False
+_source_authenticity_verified: False
+----------------------------------------------------
+
+----------------------------------------------------
+id: TP-CM-001521
+skill: TP-09-004
+capability: TP-09
+skill_name: Distinguish primary and supporting
+skill_category: contextual_reference
+skill_level: advanced
+cognitive_operation: Distinguish
+coverage_goal: distinguish_primary_supporting_mix
+primary_source: Autobiography of a Yogi
+source_scope: passage_with_context
+evidence_focus: contextual
+evidence_granularity: passage_with_context
+source_reference_required: true
+source_locator_status: pending_source_mapping
+source_reference_note: Chapter and passage locators to be assigned during source mapping using the selected edition of Autobiography of a Yogi.
+supporting_sources_allowed: [Bhagavad Gita, Upanishads, Kriya Yoga tradition]
+input_type: conceptual_statement
+output_type: evidence_based_interpretation
+question_form: conceptual_question
+answer_form: interpretive_answer
+scenario: ambiguous
+difficulty: 3
+priority: medium
+source_policy: primary_with_supporting_context
+_effective_status: pending_source_mapping
+_source_locator_mapped: False
+_source_material_supplied: False
+_source_authenticity_verified: False
+----------------------------------------------------
+
+----------------------------------------------------
+id: TP-CM-000015
+skill: TP-01-001
+capability: TP-01
+skill_name: Recognize overall narrative architecture
+skill_category: narrative
+skill_level: beginner
+cognitive_operation: Recognize
+coverage_goal: recognize_major_sections
+primary_source: Autobiography of a Yogi
+source_scope: chapter_context
+evidence_focus: structural
+evidence_granularity: chapter
+source_reference_required: true
+source_locator_status: pending_source_mapping
+source_reference_note: Chapter and passage locators to be assigned during source mapping using the selected edition of Autobiography of a Yogi.
+supporting_sources_allowed: []
+input_type: passage
+output_type: structured_explanation
+question_form: contextual_question
+answer_form: structured_answer
+scenario: normal
+difficulty: 2
+priority: low
+source_policy: primary_only
+_effective_status: pending_source_mapping
+_source_locator_mapped: False
+_source_material_supplied: False
+_source_authenticity_verified: False
+----------------------------------------------------
+
+----------------------------------------------------
+id: TP-CM-001076
+skill: TP-07-001
+capability: TP-07
+skill_name: Identify yogic concepts
+skill_category: yogic_concepts
+skill_level: beginner
+cognitive_operation: Identify
+coverage_goal: identify_concept_across_contexts
+primary_source: Autobiography of a Yogi
+source_scope: multiple_passages
+evidence_focus: conceptual
+evidence_granularity: multiple_passages
+source_reference_required: true
+source_locator_status: pending_source_mapping
+source_reference_note: Chapter and passage locators to be assigned during source mapping using the selected edition of Autobiography of a Yogi.
+supporting_sources_allowed: []
+input_type: conceptual_statement
+output_type: structured_explanation
+question_form: conceptual_question
+answer_form: structured_answer
+scenario: multi_passage
+difficulty: 2
+priority: low
+source_policy: primary_only
+_effective_status: pending_source_mapping
+_source_locator_mapped: False
+_source_material_supplied: False
+_source_authenticity_verified: False
+----------------------------------------------------
+
+----------------------------------------------------
+id: TP-CM-001385
+skill: TP-08-006
+capability: TP-08
+skill_name: Explain supported implications
+skill_category: philosophy
+skill_level: advanced
+cognitive_operation: Explain
+coverage_goal: explain_stated_implication
+primary_source: Autobiography of a Yogi
+source_scope: single_passage
+evidence_focus: philosophical
+evidence_granularity: passage
+source_reference_required: true
+source_locator_status: pending_source_mapping
+source_reference_note: Chapter and passage locators to be assigned during source mapping using the selected edition of Autobiography of a Yogi.
+supporting_sources_allowed: []
+input_type: conceptual_statement
+output_type: conceptual_explanation
+question_form: conceptual_question
+answer_form: conceptual_answer
+scenario: normal
+difficulty: 3
+priority: medium
+source_policy: primary_only
+_effective_status: pending_source_mapping
+_source_locator_mapped: False
+_source_material_supplied: False
+_source_authenticity_verified: False
+----------------------------------------------------
+
+----------------------------------------------------
+id: TP-CM-001239
+skill: TP-08-001
+capability: TP-08
+skill_name: Identify philosophical ideas
+skill_category: philosophy
+skill_level: beginner
+cognitive_operation: Identify
+coverage_goal: identify_multiple_ideas
+primary_source: Autobiography of a Yogi
+source_scope: single_passage
+evidence_focus: philosophical
+evidence_granularity: passage
+source_reference_required: true
+source_locator_status: pending_source_mapping
+source_reference_note: Chapter and passage locators to be assigned during source mapping using the selected edition of Autobiography of a Yogi.
+supporting_sources_allowed: []
+input_type: passage
+output_type: conceptual_explanation
+question_form: contextual_question
+answer_form: conceptual_answer
+scenario: normal
+difficulty: 1
+priority: low
+source_policy: primary_only
+_effective_status: pending_source_mapping
+_source_locator_mapped: False
+_source_material_supplied: False
+_source_authenticity_verified: False
+----------------------------------------------------
+
+----------------------------------------------------
+id: TP-CM-000104
+skill: TP-01-004
+capability: TP-01
+skill_name: Trace narrative progression
+skill_category: narrative
+skill_level: intermediate
+cognitive_operation: Trace
+coverage_goal: trace_narrative_development
+primary_source: Autobiography of a Yogi
+source_scope: chapter_context
+evidence_focus: structural
+evidence_granularity: chapter
+source_reference_required: true
+source_locator_status: pending_source_mapping
+source_reference_note: Chapter and passage locators to be assigned during source mapping using the selected edition of Autobiography of a Yogi.
+supporting_sources_allowed: []
+input_type: comparative_passages
+output_type: evidence_based_interpretation
+question_form: comparative_question
+answer_form: interpretive_answer
+scenario: multi_passage
+difficulty: 3
+priority: medium
+source_policy: primary_only
+_effective_status: pending_source_mapping
+_source_locator_mapped: False
+_source_material_supplied: False
+_source_authenticity_verified: False
+----------------------------------------------------
+
+----------------------------------------------------
+id: TP-CM-000552
+skill: TP-04-002
+capability: TP-04
+skill_name: Describe event context
+skill_category: event_analysis
+skill_level: beginner
+cognitive_operation: Describe
+coverage_goal: describe_episode_context
+primary_source: Autobiography of a Yogi
+source_scope: passage_with_context
+evidence_focus: event
+evidence_granularity: passage_with_context
+source_reference_required: true
+source_locator_status: pending_source_mapping
+source_reference_note: Chapter and passage locators to be assigned during source mapping using the selected edition of Autobiography of a Yogi.
+supporting_sources_allowed: []
+input_type: passage
+output_type: event_summary
+question_form: contextual_question
+answer_form: summary
+scenario: normal
+difficulty: 2
+priority: low
+source_policy: primary_only
+_effective_status: pending_source_mapping
+_source_locator_mapped: False
+_source_material_supplied: False
+_source_authenticity_verified: False
+----------------------------------------------------
+
+----------------------------------------------------
+id: TP-CM-000823
+skill: TP-05-005
+capability: TP-05
+skill_name: Explain limits of source claims
+skill_category: source_attribution
+skill_level: advanced
+cognitive_operation: Explain
+coverage_goal: explain_verification_limits
+primary_source: Autobiography of a Yogi
+source_scope: passage_with_context
+evidence_focus: attribution
+evidence_granularity: passage_with_context
+source_reference_required: true
+source_locator_status: pending_source_mapping
+source_reference_note: Chapter and passage locators to be assigned during source mapping using the selected edition of Autobiography of a Yogi.
+supporting_sources_allowed: []
+input_type: narrative_description
+output_type: source_boundary_assessment
+question_form: narrative_question
+answer_form: boundary_assessment
+scenario: ambiguous
+difficulty: 3
+priority: medium
+source_policy: primary_only
+_effective_status: pending_source_mapping
+_source_locator_mapped: False
+_source_material_supplied: False
+_source_authenticity_verified: False
+----------------------------------------------------
+
+----------------------------------------------------
+id: TP-CM-000204
+skill: TP-02-002
+capability: TP-02
+skill_name: Identify major life milestones
+skill_category: chronology
+skill_level: beginner
+cognitive_operation: Identify
+coverage_goal: identify_milestone_significance
+primary_source: Autobiography of a Yogi
+source_scope: passage_with_context
+evidence_focus: temporal
+evidence_granularity: passage_with_context
+source_reference_required: true
+source_locator_status: pending_source_mapping
+source_reference_note: Chapter and passage locators to be assigned during source mapping using the selected edition of Autobiography of a Yogi.
+supporting_sources_allowed: []
+input_type: event_account
+output_type: structured_explanation
+question_form: event_question
+answer_form: structured_answer
+scenario: ambiguous
+difficulty: 2
+priority: low
+source_policy: primary_only
+_effective_status: pending_source_mapping
+_source_locator_mapped: False
+_source_material_supplied: False
+_source_authenticity_verified: False
+----------------------------------------------------
+
+----------------------------------------------------
+id: TP-CM-001630
+skill: TP-10-002
+capability: TP-10
+skill_name: Interpret complex passages
+skill_category: knowledge_synthesis
+skill_level: intermediate
+cognitive_operation: Interpret
+coverage_goal: interpret_passage_in_context
+primary_source: Autobiography of a Yogi
+source_scope: single_episode
+evidence_focus: synthesis
+evidence_granularity: episode
+source_reference_required: true
+source_locator_status: pending_source_mapping
+source_reference_note: Chapter and passage locators to be assigned during source mapping using the selected edition of Autobiography of a Yogi.
+supporting_sources_allowed: []
+input_type: narrative_description
+output_type: structured_explanation
+question_form: narrative_question
+answer_form: structured_answer
+scenario: normal
+difficulty: 3
+priority: medium
+source_policy: primary_only
+_effective_status: pending_source_mapping
+_source_locator_mapped: False
+_source_material_supplied: False
+_source_authenticity_verified: False
+----------------------------------------------------
+
+----------------------------------------------------
+id: TP-CM-000714
+skill: TP-05-001
+capability: TP-05
+skill_name: Distinguish narration from reported speech
+skill_category: source_attribution
+skill_level: beginner
+cognitive_operation: Distinguish
+coverage_goal: distinguish_complex_attribution
+primary_source: Autobiography of a Yogi
+source_scope: passage_with_context
+evidence_focus: attribution
+evidence_granularity: passage_with_context
+source_reference_required: true
+source_locator_status: pending_source_mapping
+source_reference_note: Chapter and passage locators to be assigned during source mapping using the selected edition of Autobiography of a Yogi.
+supporting_sources_allowed: []
+input_type: dialogue
+output_type: structured_explanation
+question_form: dialogue_question
+answer_form: structured_answer
+scenario: ambiguous
+difficulty: 2
+priority: low
+source_policy: primary_only
+_effective_status: pending_source_mapping
+_source_locator_mapped: False
+_source_material_supplied: False
+_source_authenticity_verified: False
+----------------------------------------------------
+
+----------------------------------------------------
+id: TP-CM-000755
+skill: TP-05-003
+capability: TP-05
+skill_name: Identify personal testimony
+skill_category: source_attribution
+skill_level: intermediate
+cognitive_operation: Identify
+coverage_goal: identify_first_person_account
+primary_source: Autobiography of a Yogi
+source_scope: single_passage
+evidence_focus: attribution
+evidence_granularity: passage
+source_reference_required: true
+source_locator_status: pending_source_mapping
+source_reference_note: Chapter and passage locators to be assigned during source mapping using the selected edition of Autobiography of a Yogi.
+supporting_sources_allowed: []
+input_type: excerpt
+output_type: concise_source_grounded_answer
+question_form: contextual_question
+answer_form: short_answer
+scenario: normal
+difficulty: 2
+priority: low
+source_policy: primary_only
+_effective_status: pending_source_mapping
+_source_locator_mapped: False
+_source_material_supplied: False
+_source_authenticity_verified: False
+----------------------------------------------------
+
+----------------------------------------------------
+id: TP-CM-000482
+skill: TP-03-006
+capability: TP-03
+skill_name: Distinguish direct and reported characterization
+skill_category: entity_identification
+skill_level: advanced
+cognitive_operation: Distinguish
+coverage_goal: distinguish_direct_description
+primary_source: Autobiography of a Yogi
+source_scope: single_passage
+evidence_focus: entity
+evidence_granularity: passage
+source_reference_required: true
+source_locator_status: pending_source_mapping
+source_reference_note: Chapter and passage locators to be assigned during source mapping using the selected edition of Autobiography of a Yogi.
+supporting_sources_allowed: []
+input_type: excerpt
+output_type: evidence_based_interpretation
+question_form: contextual_question
+answer_form: interpretive_answer
+scenario: normal
+difficulty: 4
+priority: high
+source_policy: primary_only
+_effective_status: pending_source_mapping
+_source_locator_mapped: False
+_source_material_supplied: False
+_source_authenticity_verified: False
+----------------------------------------------------
+
+----------------------------------------------------
+id: TP-CM-001436
+skill: TP-09-001
+capability: TP-09
+skill_name: Identify contextual references
+skill_category: contextual_reference
+skill_level: beginner
+cognitive_operation: Identify
+coverage_goal: identify_references_across_passages
+primary_source: Autobiography of a Yogi
+source_scope: multiple_passages
+evidence_focus: contextual
+evidence_granularity: multiple_passages
+source_reference_required: true
+source_locator_status: pending_source_mapping
+source_reference_note: Chapter and passage locators to be assigned during source mapping using the selected edition of Autobiography of a Yogi.
+supporting_sources_allowed: [Bhagavad Gita, Upanishads, Kriya Yoga tradition]
+input_type: comparative_passages
+output_type: structured_explanation
+question_form: comparative_question
+answer_form: structured_answer
+scenario: multi_passage
+difficulty: 2
+priority: low
+source_policy: primary_with_supporting_context
+_effective_status: pending_source_mapping
+_source_locator_mapped: False
+_source_material_supplied: False
+_source_authenticity_verified: False
+----------------------------------------------------
+
+----------------------------------------------------
+id: TP-CM-000225
+skill: TP-02-003
+capability: TP-02
+skill_name: Order major life periods
+skill_category: chronology
+skill_level: intermediate
+cognitive_operation: Order
+coverage_goal: order_multiple_periods
+primary_source: Autobiography of a Yogi
+source_scope: multiple_episodes
+evidence_focus: temporal
+evidence_granularity: multi_episode
+source_reference_required: true
+source_locator_status: pending_source_mapping
+source_reference_note: Chapter and passage locators to be assigned during source mapping using the selected edition of Autobiography of a Yogi.
+supporting_sources_allowed: []
+input_type: timeline
+output_type: chronological_sequence
+question_form: temporal_question
+answer_form: ordered_list
+scenario: multi_passage
+difficulty: 3
+priority: medium
+source_policy: primary_only
+_effective_status: pending_source_mapping
+_source_locator_mapped: False
+_source_material_supplied: False
+_source_authenticity_verified: False
+----------------------------------------------------
+
+----------------------------------------------------
+id: TP-CM-000933
+skill: TP-06-003
+capability: TP-06
+skill_name: Connect teaching to context
+skill_category: spiritual_teachings
+skill_level: intermediate
+cognitive_operation: Connect
+coverage_goal: connect_teaching_to_episode
+primary_source: Autobiography of a Yogi
+source_scope: single_episode
+evidence_focus: conceptual
+evidence_granularity: episode
+source_reference_required: true
+source_locator_status: pending_source_mapping
+source_reference_note: Chapter and passage locators to be assigned during source mapping using the selected edition of Autobiography of a Yogi.
+supporting_sources_allowed: []
+input_type: narrative_description
+output_type: structured_explanation
+question_form: narrative_question
+answer_form: structured_answer
+scenario: normal
+difficulty: 2
+priority: low
+source_policy: primary_only
+_effective_status: pending_source_mapping
+_source_locator_mapped: False
+_source_material_supplied: False
+_source_authenticity_verified: False
+----------------------------------------------------
+
+----------------------------------------------------
+id: TP-CM-000644
+skill: TP-04-005
+capability: TP-04
+skill_name: Compare related episodes
+skill_category: event_analysis
+skill_level: advanced
+cognitive_operation: Compare
+coverage_goal: compare_contrasting_episodes
+primary_source: Autobiography of a Yogi
+source_scope: chapter_context
+evidence_focus: event
+evidence_granularity: chapter
+source_reference_required: true
+source_locator_status: pending_source_mapping
+source_reference_note: Chapter and passage locators to be assigned during source mapping using the selected edition of Autobiography of a Yogi.
+supporting_sources_allowed: []
+input_type: comparative_passages
+output_type: comparison
+question_form: comparative_question
+answer_form: comparison
+scenario: multi_passage
+difficulty: 4
+priority: high
+source_policy: primary_only
+_effective_status: pending_source_mapping
+_source_locator_mapped: False
+_source_material_supplied: False
+_source_authenticity_verified: False
+----------------------------------------------------
+
+----------------------------------------------------
+id: TP-CM-000476
+skill: TP-03-005
+capability: TP-03
+skill_name: Explain individual significance
+skill_category: entity_identification
+skill_level: advanced
+cognitive_operation: Explain
+coverage_goal: explain_multi_episode_significance
+primary_source: Autobiography of a Yogi
+source_scope: multiple_episodes
+evidence_focus: entity
+evidence_granularity: multi_episode
+source_reference_required: true
+source_locator_status: pending_source_mapping
+source_reference_note: Chapter and passage locators to be assigned during source mapping using the selected edition of Autobiography of a Yogi.
+supporting_sources_allowed: []
+input_type: comparative_passages
+output_type: evidence_based_interpretation
+question_form: comparative_question
+answer_form: interpretive_answer
+scenario: multi_passage
+difficulty: 4
+priority: high
+source_policy: primary_only
+_effective_status: pending_source_mapping
+_source_locator_mapped: False
+_source_material_supplied: False
+_source_authenticity_verified: False
+----------------------------------------------------
+
+----------------------------------------------------
+id: TP-CM-000515
+skill: TP-04-001
+capability: TP-04
+skill_name: Identify narrated events
+skill_category: event_analysis
+skill_level: beginner
+cognitive_operation: Identify
+coverage_goal: identify_single_event
+primary_source: Autobiography of a Yogi
+source_scope: single_passage
+evidence_focus: event
+evidence_granularity: passage
+source_reference_required: true
+source_locator_status: pending_source_mapping
+source_reference_note: Chapter and passage locators to be assigned during source mapping using the selected edition of Autobiography of a Yogi.
+supporting_sources_allowed: []
+input_type: excerpt
+output_type: concise_source_grounded_answer
+question_form: contextual_question
+answer_form: short_answer
+scenario: normal
+difficulty: 1
+priority: low
+source_policy: primary_only
+_effective_status: pending_source_mapping
+_source_locator_mapped: False
+_source_material_supplied: False
+_source_authenticity_verified: False
+----------------------------------------------------
+
+----------------------------------------------------
+id: TP-CM-000976
+skill: TP-06-004
+capability: TP-06
+skill_name: Distinguish teaching from commentary
+skill_category: spiritual_teachings
+skill_level: advanced
+cognitive_operation: Distinguish
+coverage_goal: distinguish_teaching_vs_editorial
+primary_source: Autobiography of a Yogi
+source_scope: single_episode
+evidence_focus: conceptual
+evidence_granularity: episode
+source_reference_required: true
+source_locator_status: pending_source_mapping
+source_reference_note: Chapter and passage locators to be assigned during source mapping using the selected edition of Autobiography of a Yogi.
+supporting_sources_allowed: []
+input_type: teaching_statement
+output_type: source_boundary_assessment
+question_form: conceptual_question
+answer_form: boundary_assessment
+scenario: normal
+difficulty: 3
+priority: medium
+source_policy: primary_only
+_effective_status: pending_source_mapping
+_source_locator_mapped: False
+_source_material_supplied: False
+_source_authenticity_verified: False
+----------------------------------------------------
+
+----------------------------------------------------
+id: TP-CM-001755
+skill: TP-10-006
+capability: TP-10
+skill_name: Explain complex relationships
+skill_category: knowledge_synthesis
+skill_level: advanced
+cognitive_operation: Explain
+coverage_goal: explain_three_element_relationship
+primary_source: Autobiography of a Yogi
+source_scope: multiple_episodes
+evidence_focus: synthesis
+evidence_granularity: multi_episode
+source_reference_required: true
+source_locator_status: pending_source_mapping
+source_reference_note: Chapter and passage locators to be assigned during source mapping using the selected edition of Autobiography of a Yogi.
+supporting_sources_allowed: []
+input_type: narrative_description
+output_type: evidence_based_interpretation
+question_form: narrative_question
+answer_form: interpretive_answer
+scenario: normal
+difficulty: 4
+priority: high
+source_policy: primary_only
+_effective_status: pending_source_mapping
+_source_locator_mapped: False
+_source_material_supplied: False
+_source_authenticity_verified: False
+----------------------------------------------------
+
+----------------------------------------------------
+id: TP-CM-000258
+skill: TP-02-004
+capability: TP-02
+skill_name: Sequence events within an episode
+skill_category: chronology
+skill_level: intermediate
+cognitive_operation: Sequence
+coverage_goal: sequence_complex_episode
+primary_source: Autobiography of a Yogi
+source_scope: multiple_episodes
+evidence_focus: temporal
+evidence_granularity: multi_episode
+source_reference_required: true
+source_locator_status: pending_source_mapping
+source_reference_note: Chapter and passage locators to be assigned during source mapping using the selected edition of Autobiography of a Yogi.
+supporting_sources_allowed: []
+input_type: event_account
+output_type: structured_explanation
+question_form: event_question
+answer_form: structured_answer
+scenario: ambiguous
+difficulty: 3
+priority: medium
+source_policy: primary_only
+_effective_status: pending_source_mapping
+_source_locator_mapped: False
+_source_material_supplied: False
+_source_authenticity_verified: False
+----------------------------------------------------
+
+----------------------------------------------------
+id: TP-CM-001708
+skill: TP-10-004
+capability: TP-10
+skill_name: Synthesize across chapters
+skill_category: knowledge_synthesis
+skill_level: advanced
+cognitive_operation: Synthesize
+coverage_goal: synthesize_book_wide
+primary_source: Autobiography of a Yogi
+source_scope: book_wide
+evidence_focus: synthesis
+evidence_granularity: book
+source_reference_required: true
+source_locator_status: pending_source_mapping
+source_reference_note: Chapter and passage locators to be assigned during source mapping using the selected edition of Autobiography of a Yogi.
+supporting_sources_allowed: []
+input_type: comparative_passages
+output_type: evidence_based_interpretation
+question_form: comparative_question
+answer_form: interpretive_answer
+scenario: book_wide
+difficulty: 3
+priority: medium
+source_policy: primary_only
+_effective_status: pending_source_mapping
+_source_locator_mapped: False
+_source_material_supplied: False
+_source_authenticity_verified: False
+----------------------------------------------------
+
+----------------------------------------------------
+id: TP-CM-000838
+skill: TP-05-005
+capability: TP-05
+skill_name: Explain limits of source claims
+skill_category: source_attribution
+skill_level: advanced
+cognitive_operation: Explain
+coverage_goal: explain_full_source_limits
+primary_source: Autobiography of a Yogi
+source_scope: multiple_passages
+evidence_focus: attribution
+evidence_granularity: multiple_passages
+source_reference_required: true
+source_locator_status: pending_source_mapping
+source_reference_note: Chapter and passage locators to be assigned during source mapping using the selected edition of Autobiography of a Yogi.
+supporting_sources_allowed: []
+input_type: claim
+output_type: evidence_based_interpretation
+question_form: claim_check_question
+answer_form: interpretive_answer
+scenario: source_boundary
+difficulty: 3
+priority: medium
+source_policy: primary_only
+_effective_status: pending_source_mapping
+_source_locator_mapped: False
+_source_material_supplied: False
+_source_authenticity_verified: False
+----------------------------------------------------
+
+----------------------------------------------------
+id: TP-CM-001492
+skill: TP-09-003
+capability: TP-09
+skill_name: Relate reference to autobiography
+skill_category: contextual_reference
+skill_level: intermediate
+cognitive_operation: Relate
+coverage_goal: relate_reference_to_experience
+primary_source: Autobiography of a Yogi
+source_scope: single_episode
+evidence_focus: contextual
+evidence_granularity: episode
+source_reference_required: true
+source_locator_status: pending_source_mapping
+source_reference_note: Chapter and passage locators to be assigned during source mapping using the selected edition of Autobiography of a Yogi.
+supporting_sources_allowed: [Bhagavad Gita, Upanishads, Kriya Yoga tradition]
+input_type: conceptual_statement
+output_type: conceptual_explanation
+question_form: conceptual_question
+answer_form: conceptual_answer
+scenario: normal
+difficulty: 3
+priority: medium
+source_policy: primary_with_supporting_context
+_effective_status: pending_source_mapping
+_source_locator_mapped: False
+_source_material_supplied: False
+_source_authenticity_verified: False
+----------------------------------------------------
+
+## 7. PER-EXAMPLE REQUIREMENTS
+- Satisfy coverage_goal, input_type, output_type, question_form, answer_form, scenario, difficulty, source_scope.
+- For verified rows use `_supplied_source_passage` as context.
+- Never fabricate a source locator.
+
+## 8. METADATA CONTRACT
+Metadata reproduces every coverage-row field verbatim except id/skill.
+
+## 9. JSONL OUTPUT CONTRACT
+- One JSON object per line. No fences. No commentary.
+- Every line parses as valid JSON.
+- Stop after the final object.
+
+Schema (fill placeholders; do not copy matrix values):
+{
+  "id": "<example_id>",
+  "coverage_id": "<exact coverage id>",
+  "skill_id": "<exact skill>",
+  "instruction": "<task instruction>",
+  "context": "<source material appropriate to input_type>",
+  "response": "<expected response appropriate to output_type>",
+  "metadata": "<corresponding coverage row, verbatim, except id/skill>",
+  "provenance": {
+    "source_status": "<verified_source | provisional_awaiting_verification>",
+    "source_material_supplied": "<true | false>",
+    "source_authenticity_verified": "<true | false>"
+  }
+}
+
+## 10. QUALITY CONTROL
+- No duplicate instruction/context/response.
+- No placeholder text, no fabricated locators, no enterprise scenarios.
+- Strict: pending rows produce the sentinel only.
+
+## 11. FINAL VERIFICATION CHECKLIST
+- [ ] Total JSONL lines = 30.
+- [ ] Real = 0; awaiting = 30; NA = 0.
+- [ ] Every JSON line parses.
+- [ ] Only JSONL returned.
+
+=== END OF SESSION ===
+Return ONLY the JSONL output now.

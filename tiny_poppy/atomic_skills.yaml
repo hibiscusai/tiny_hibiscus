@@ -1,0 +1,432 @@
+skills:
+  - id: TP-01-001
+    name: Recognize overall narrative architecture
+    description: Identify the overall narrative architecture of Autobiography of a Yogi as presented by the author.
+    category: narrative
+    difficulty: beginner
+    prerequisites: []
+  - id: TP-01-002
+    name: Identify chapter-level organization
+    description: Recognize how the book is organized into chapters and narrative sections without relying on external summaries.
+    category: narrative
+    difficulty: beginner
+    prerequisites: []
+  - id: TP-01-003
+    name: Identify recurring themes
+    description: Identify the recurring themes that appear across the narrative as stated or evidenced in the text.
+    category: narrative
+    difficulty: intermediate
+    prerequisites: []
+  - id: TP-01-004
+    name: Trace narrative progression
+    description: Trace the progression of the narrative from the author's early account to later episodes as presented in the book.
+    category: narrative
+    difficulty: intermediate
+    prerequisites:
+      - TP-01-001
+      - TP-01-002
+  - id: TP-01-005
+    name: Explain structure-theme relationship
+    description: Explain how the arrangement of chapters and the sequence of narration shape the presentation of the book's recurring themes.
+    category: narrative
+    difficulty: advanced
+    prerequisites:
+      - TP-01-003
+      - TP-01-004
+
+  - id: TP-02-001
+    name: Identify chronological markers
+    description: Identify explicit temporal markers and life-stage references in the autobiography.
+    category: chronology
+    difficulty: beginner
+    prerequisites: []
+  - id: TP-02-002
+    name: Identify major life milestones
+    description: Identify major milestones in the author's life as narrated in the autobiography.
+    category: chronology
+    difficulty: beginner
+    prerequisites: []
+  - id: TP-02-003
+    name: Order major life periods
+    description: Order the major periods of the author's life as narrated in the autobiography.
+    category: chronology
+    difficulty: intermediate
+    prerequisites:
+      - TP-02-001
+      - TP-02-002
+  - id: TP-02-004
+    name: Sequence events within an episode
+    description: Determine the sequence of events within a narrated episode using textual cues.
+    category: chronology
+    difficulty: intermediate
+    prerequisites:
+      - TP-02-001
+  - id: TP-02-005
+    name: Explain temporal relationships
+    description: Explain temporal relationships between events and periods described in the autobiography.
+    category: chronology
+    difficulty: intermediate
+    prerequisites:
+      - TP-02-003
+      - TP-02-004
+  - id: TP-02-006
+    name: Distinguish narrative order from chronology
+    description: Distinguish the order of narration from the chronological order of events when they differ in the book.
+    category: chronology
+    difficulty: advanced
+    prerequisites:
+      - TP-02-004
+      - TP-02-005
+
+  - id: TP-03-001
+    name: Identify named individuals
+    description: Identify individuals named in the autobiography as persons presented in the narrative.
+    category: entity_identification
+    difficulty: beginner
+    prerequisites: []
+  - id: TP-03-002
+    name: Identify individual roles
+    description: Identify the roles and functions of individuals as described in the autobiography.
+    category: entity_identification
+    difficulty: beginner
+    prerequisites:
+      - TP-03-001
+  - id: TP-03-003
+    name: Map interpersonal relationships
+    description: Map relationships among individuals as presented in the narrative.
+    category: entity_identification
+    difficulty: intermediate
+    prerequisites:
+      - TP-03-001
+      - TP-03-002
+  - id: TP-03-004
+    name: Describe significant interactions
+    description: Describe significant interactions between the author and other individuals as narrated.
+    category: entity_identification
+    difficulty: intermediate
+    prerequisites:
+      - TP-03-002
+      - TP-03-003
+  - id: TP-03-005
+    name: Explain individual significance
+    description: Explain the significance of individuals and relationships to the narrative and teachings.
+    category: entity_identification
+    difficulty: advanced
+    prerequisites:
+      - TP-03-003
+      - TP-03-004
+  - id: TP-03-006
+    name: Distinguish direct and reported characterization
+    description: Distinguish direct description of individuals from characterization conveyed through reported speech or events.
+    category: entity_identification
+    difficulty: advanced
+    prerequisites:
+      - TP-03-001
+      - TP-03-002
+
+  - id: TP-04-001
+    name: Identify narrated events
+    description: Identify major events and experiences narrated in the autobiography.
+    category: event_analysis
+    difficulty: beginner
+    prerequisites: []
+  - id: TP-04-002
+    name: Describe event context
+    description: Describe the context surrounding a narrated event or episode.
+    category: event_analysis
+    difficulty: beginner
+    prerequisites:
+      - TP-04-001
+  - id: TP-04-003
+    name: Explain event significance
+    description: Explain the significance of an event within the author's account.
+    category: event_analysis
+    difficulty: intermediate
+    prerequisites:
+      - TP-04-002
+  - id: TP-04-004
+    name: Analyze causes and consequences
+    description: Analyze causes and consequences of events as presented in the narrative.
+    category: event_analysis
+    difficulty: intermediate
+    prerequisites:
+      - TP-04-003
+  - id: TP-04-005
+    name: Compare related episodes
+    description: Compare related events or episodes within the autobiography for similarities and differences in presentation.
+    category: event_analysis
+    difficulty: advanced
+    prerequisites:
+      - TP-04-003
+      - TP-04-004
+  - id: TP-04-006
+    name: Distinguish event from interpretation
+    description: Distinguish the narration of an event from the author's interpretation of its meaning.
+    category: event_analysis
+    difficulty: advanced
+    prerequisites:
+      - TP-04-003
+
+  - id: TP-05-001
+    name: Distinguish narration from reported speech
+    description: Distinguish the author's own narration from statements attributed to other individuals.
+    category: source_attribution
+    difficulty: beginner
+    prerequisites: []
+  - id: TP-05-002
+    name: Attribute statements to speakers
+    description: Attribute reported statements to the correct speakers as presented in the autobiography.
+    category: source_attribution
+    difficulty: beginner
+    prerequisites:
+      - TP-05-001
+  - id: TP-05-003
+    name: Identify personal testimony
+    description: Identify passages that constitute the author's personal testimony or experience.
+    category: source_attribution
+    difficulty: intermediate
+    prerequisites:
+      - TP-05-001
+  - id: TP-05-004
+    name: Distinguish testimony from verified history
+    description: Distinguish autobiographical testimony from independently verified historical information without treating testimony as established fact.
+    category: source_attribution
+    difficulty: advanced
+    prerequisites:
+      - TP-05-001
+      - TP-05-003
+  - id: TP-05-005
+    name: Explain limits of source claims
+    description: Explain the limits of claims based on personal narration and reported testimony in the autobiography.
+    category: source_attribution
+    difficulty: advanced
+    prerequisites:
+      - TP-05-004
+  - id: TP-05-006
+    name: Recognize authorial perspective
+    description: Recognize the author's perspective and framing in the presentation of people, events and teachings.
+    category: source_attribution
+    difficulty: intermediate
+    prerequisites:
+      - TP-05-001
+
+  - id: TP-06-001
+    name: Identify spiritual teachings
+    description: Identify spiritual teachings and lessons presented through the author's experiences and interactions.
+    category: spiritual_teachings
+    difficulty: beginner
+    prerequisites: []
+  - id: TP-06-002
+    name: Explain teaching content
+    description: Explain the content of a spiritual teaching as presented in the autobiography.
+    category: spiritual_teachings
+    difficulty: intermediate
+    prerequisites:
+      - TP-06-001
+  - id: TP-06-003
+    name: Connect teaching to context
+    description: Connect a spiritual teaching to the interaction or experience through which it is presented.
+    category: spiritual_teachings
+    difficulty: intermediate
+    prerequisites:
+      - TP-06-001
+      - TP-06-002
+  - id: TP-06-004
+    name: Distinguish teaching from commentary
+    description: Distinguish teachings attributed to spiritual teachers from the author's own commentary.
+    category: spiritual_teachings
+    difficulty: advanced
+    prerequisites:
+      - TP-06-001
+      - TP-06-002
+  - id: TP-06-005
+    name: Compare related teachings
+    description: Compare related spiritual teachings within the autobiography for consistency and emphasis.
+    category: spiritual_teachings
+    difficulty: advanced
+    prerequisites:
+      - TP-06-003
+  - id: TP-06-006
+    name: Explain practical lesson
+    description: Explain the practical lesson or principle conveyed by a narrated teaching.
+    category: spiritual_teachings
+    difficulty: intermediate
+    prerequisites:
+      - TP-06-002
+
+  - id: TP-07-001
+    name: Identify yogic concepts
+    description: Identify yogic concepts and disciplines discussed in the autobiography.
+    category: yogic_concepts
+    difficulty: beginner
+    prerequisites: []
+  - id: TP-07-002
+    name: Explain yogic practices
+    description: Explain practices described in the autobiography in their narrative context.
+    category: yogic_concepts
+    difficulty: intermediate
+    prerequisites:
+      - TP-07-001
+  - id: TP-07-003
+    name: Describe spiritual experiences
+    description: Describe spiritual experiences narrated in connection with yogic practices.
+    category: yogic_concepts
+    difficulty: intermediate
+    prerequisites:
+      - TP-07-002
+  - id: TP-07-004
+    name: Relate concept to practice
+    description: Relate a yogic concept to the practice or discipline with which it is associated in the book.
+    category: yogic_concepts
+    difficulty: intermediate
+    prerequisites:
+      - TP-07-001
+      - TP-07-002
+  - id: TP-07-005
+    name: Distinguish description from doctrine
+    description: Distinguish the author's description of yogic practice from broader doctrinal claims.
+    category: yogic_concepts
+    difficulty: advanced
+    prerequisites:
+      - TP-07-002
+      - TP-07-004
+  - id: TP-07-006
+    name: Explain yogic context
+    description: Explain the role of a yogic concept or practice within the author's account.
+    category: yogic_concepts
+    difficulty: advanced
+    prerequisites:
+      - TP-07-003
+      - TP-07-004
+
+  - id: TP-08-001
+    name: Identify philosophical ideas
+    description: Identify philosophical ideas presented in the autobiography.
+    category: philosophy
+    difficulty: beginner
+    prerequisites: []
+  - id: TP-08-002
+    name: Explain idea in context
+    description: Explain a philosophical idea as it appears within the author's narrative.
+    category: philosophy
+    difficulty: intermediate
+    prerequisites:
+      - TP-08-001
+  - id: TP-08-003
+    name: Relate ideas to self-realisation
+    description: Relate philosophical ideas in the autobiography to themes of self-realisation and spiritual development.
+    category: philosophy
+    difficulty: intermediate
+    prerequisites:
+      - TP-08-002
+  - id: TP-08-004
+    name: Interpret consciousness ideas
+    description: Interpret ideas about consciousness and the nature of existence as presented in the book.
+    category: philosophy
+    difficulty: advanced
+    prerequisites:
+      - TP-08-002
+      - TP-08-003
+  - id: TP-08-005
+    name: Compare philosophical ideas
+    description: Compare related philosophical ideas within the autobiography for relationships and distinctions.
+    category: philosophy
+    difficulty: advanced
+    prerequisites:
+      - TP-08-002
+  - id: TP-08-006
+    name: Explain supported implications
+    description: Explain implications of a philosophical idea while avoiding conclusions not supported by the text.
+    category: philosophy
+    difficulty: advanced
+    prerequisites:
+      - TP-08-003
+      - TP-08-005
+
+  - id: TP-09-001
+    name: Identify contextual references
+    description: Identify places where concepts from the Bhagavad Gita, Upanishads or Kriya Yoga tradition clarify material in the autobiography.
+    category: contextual_reference
+    difficulty: beginner
+    prerequisites: []
+  - id: TP-09-002
+    name: Explain supporting concept
+    description: Explain a supporting spiritual concept only as it clarifies a concept already present in the autobiography.
+    category: contextual_reference
+    difficulty: intermediate
+    prerequisites:
+      - TP-09-001
+  - id: TP-09-003
+    name: Relate reference to autobiography
+    description: Relate a supporting reference to the specific autobiographical teaching or experience it illuminates.
+    category: contextual_reference
+    difficulty: intermediate
+    prerequisites:
+      - TP-09-001
+      - TP-09-002
+  - id: TP-09-004
+    name: Distinguish primary and supporting
+    description: Distinguish the autobiography as primary knowledge from supporting spiritual references used contextually.
+    category: contextual_reference
+    difficulty: advanced
+    prerequisites:
+      - TP-09-001
+  - id: TP-09-005
+    name: Classify reference scope
+    description: Classify whether a supporting reference functions as contextual clarification of autobiographical material or would stand outside the autobiography's frame if expanded.
+    category: contextual_reference
+    difficulty: advanced
+    prerequisites:
+      - TP-09-004
+  - id: TP-09-006
+    name: Compare contextual explanations
+    description: Compare how a supporting concept clarifies one autobiographical passage without introducing external claims.
+    category: contextual_reference
+    difficulty: advanced
+    prerequisites:
+      - TP-09-002
+      - TP-09-003
+
+  - id: TP-10-001
+    name: Answer factual questions
+    description: Answer factual questions about the autobiography using only source-grounded information.
+    category: knowledge_synthesis
+    difficulty: beginner
+    prerequisites: []
+  - id: TP-10-002
+    name: Interpret complex passages
+    description: Interpret complex passages from the autobiography in light of their narrative context.
+    category: knowledge_synthesis
+    difficulty: intermediate
+    prerequisites:
+      - TP-10-001
+  - id: TP-10-003
+    name: Connect related elements
+    description: Connect related people, events, teachings and concepts across the autobiography.
+    category: knowledge_synthesis
+    difficulty: intermediate
+    prerequisites:
+      - TP-10-001
+  - id: TP-10-004
+    name: Synthesize across chapters
+    description: Synthesize information across different chapters without introducing unsupported conclusions.
+    category: knowledge_synthesis
+    difficulty: advanced
+    prerequisites:
+      - TP-10-003
+  - id: TP-10-005
+    name: Evaluate supported conclusions
+    description: Evaluate whether a conclusion is supported by the autobiography and distinguish it from speculation.
+    category: knowledge_synthesis
+    difficulty: advanced
+    prerequisites:
+      - TP-10-001
+      - TP-10-002
+  - id: TP-10-006
+    name: Explain complex relationships
+    description: Explain complex relationships among narrative elements and teachings using evidence from the book.
+    category: knowledge_synthesis
+    difficulty: advanced
+    prerequisites:
+      - TP-10-003
+      - TP-10-004
